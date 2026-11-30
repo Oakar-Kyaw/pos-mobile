@@ -14,6 +14,7 @@ class Company {
   final String? long;
   final String type;
   final bool isTrial;
+  final bool existBranch;
   final DateTime? subscriptionEndDate;
 
   Company({
@@ -30,6 +31,7 @@ class Company {
     this.long,
     this.type = "SHOP",
     this.isTrial = true,
+    this.existBranch = false,
     this.subscriptionEndDate,
   });
 
@@ -49,6 +51,7 @@ class Company {
       long: json['long'] as String?,
       type: json['type'] as String? ?? "SHOP",
       isTrial: json['isTrial'] as bool? ?? true,
+      existBranch: json['existBranch'] as bool? ?? false,
       subscriptionEndDate: json['subscriptionEndDate'] != null
           ? DateTime.tryParse(json['subscriptionEndDate'].toString())
           : null,
@@ -85,6 +88,7 @@ class Company {
     String? long,
     String? type,
     bool? isTrial,
+    bool? existBranch,
     DateTime? subscriptionEndDate,
   }) {
     return Company(
@@ -101,6 +105,7 @@ class Company {
       long: long ?? this.long,
       type: type ?? this.type,
       isTrial: isTrial ?? this.isTrial,
+      existBranch: existBranch ?? this.existBranch,
       subscriptionEndDate: subscriptionEndDate ?? this.subscriptionEndDate,
     );
   }

@@ -13,6 +13,22 @@ mixin CompanyRegisterScreenLocal {
 
   static const companyAddress = 'company_address';
   static const companyAddressPlaceholder = 'company_address_placeholder';
+  static const companyBranchExists = 'company_branch_exists';
+  static const branchName = 'branch_name';
+  static const branchEmail = 'branch_email';
+  static const branchPassword = 'branch_password';
+  static const addBranch = 'add_branch';
+  static const branches = 'branches';
+  static const noBranches = 'no_branches';
+  static const create = 'create';
+  static const editBranch = 'edit_branch';
+  static const deleteBranch = 'delete_branch';
+  static const resetPassword = 'reset_password';
+  static const branchPasswordPinError = 'branch_password_pin_error';
+  static const branchPasswordHint = 'branch_password_hint';
+  static const branchEmailInvalidError = 'branch_email_invalid_error';
+  static const branchPhone = 'branch_phone';
+  static const branchAddress = 'branch_address';
 
   static const companyEmail = 'company_email';
   static const companyEmailPlaceholder = 'company_email_placeholder';
@@ -55,6 +71,24 @@ mixin CompanyRegisterScreenLocal {
 
     companyAddress: 'Address',
     companyAddressPlaceholder: 'E.g., No. 123, Main Street, City',
+    companyBranchExists: 'Branch exists',
+    branchName: 'Branch Name',
+    branchEmail: 'Branch Email',
+    branchPassword: 'Branch Password',
+    addBranch: 'Add Branch',
+    branches: 'Branches',
+    noBranches: 'No branches found',
+    create: 'Create',
+    editBranch: 'Edit Branch',
+    deleteBranch: 'Delete Branch',
+    resetPassword: 'Reset Password',
+    branchPasswordPinError:
+        'Password must be at least 8 characters with one uppercase letter, one number, and one special character',
+    branchPasswordHint:
+        'At least 8 characters\n* One uppercase letter\n* One number\n* One special character (e.g. @)\nExample: P@ssword1',
+    branchEmailInvalidError: 'Please enter a valid branch email address',
+    branchPhone: 'Branch Phone',
+    branchAddress: 'Branch Address',
 
     companyEmail: 'Email',
     companyEmailPlaceholder: 'E.g., info@company.com',
@@ -98,6 +132,24 @@ mixin CompanyRegisterScreenLocal {
 
     companyAddress: 'လိပ်စာ',
     companyAddressPlaceholder: 'ဥပမာ၊ အမှတ် 123၊ မိန်းလမ်း၊ မြို့',
+    companyBranchExists: 'ဆိုင်ခွဲ ရှိသည်',
+    branchName: 'ဆိုင်ခွဲအမည်',
+    branchEmail: 'ဆိုင်ခွဲအီးမေးလ်',
+    branchPassword: 'ဆိုင်ခွဲစကားဝှက်',
+    addBranch: 'ဆိုင်ခွဲထည့်မည်',
+    branches: 'ဆိုင်ခွဲများ',
+    noBranches: 'ဆိုင်ခွဲမရှိပါ',
+    create: 'ဖန်တီးမည်',
+    editBranch: 'ဆိုင်ခွဲပြင်ဆင်မည်',
+    deleteBranch: 'ဆိုင်ခွဲဖျက်မည်',
+    resetPassword: 'စကားဝှက်ပြန်လည်သတ်မှတ်မည်',
+    branchPasswordPinError:
+        'စကားဝှက်တွင် အနည်းဆုံး အက္ခရာ ၈ လုံး၊ အက္ခရာအကြီး ၁ လုံး၊ ဂဏန်း ၁ လုံးနှင့် အထူးအက္ခရာ ၁ လုံး ပါရပါမည်',
+    branchPasswordHint:
+        'အက္ခရာ ၈ လုံးနှင့်အထက်\n* အက္ခရာအကြီး ၁ လုံး\n* ဂဏန်း ၁ လုံး\n* အထူးအက္ခရာ ၁ လုံး (ဥပမာ @)\nဥပမာ - P@ssword1',
+    branchEmailInvalidError: 'မှန်ကန်သော ဆိုင်ခွဲအီးမေးလ်ကို ထည့်ပါ',
+    branchPhone: 'ဆိုင်ခွဲဖုန်း',
+    branchAddress: 'ဆိုင်ခွဲလိပ်စာ',
 
     companyEmail: 'အီးမေးလ်',
     companyEmailPlaceholder: 'ဥပမာ၊ info@company.com',

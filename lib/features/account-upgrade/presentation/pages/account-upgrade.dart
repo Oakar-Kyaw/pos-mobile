@@ -19,7 +19,7 @@ class AccountUpgradePage extends ConsumerStatefulWidget {
 }
 
 class _AccountUpgradePageState extends ConsumerState<AccountUpgradePage> {
-  static const double baseMonthlyPrice = 59500;
+  static const double baseMonthlyPrice = 39000;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class _AccountUpgradePageState extends ConsumerState<AccountUpgradePage> {
           title: 'Basic Plan',
           month: 1,
           durationDays: 30,
-          priceMMK: '59500',
+          priceMMK: '39000',
           priceUSD: '20',
           discountPercent: 0,
           isPopular: false,
@@ -55,7 +55,7 @@ class _AccountUpgradePageState extends ConsumerState<AccountUpgradePage> {
           title: 'Standard Plan',
           month: 3,
           durationDays: 90,
-          priceMMK: '160650',
+          priceMMK: '105300',
           priceUSD: '55',
           discountPercent: 10,
           isPopular: true,
@@ -76,7 +76,7 @@ class _AccountUpgradePageState extends ConsumerState<AccountUpgradePage> {
           title: 'Pro Plan',
           month: 6,
           durationDays: 180,
-          priceMMK: '357000',
+          priceMMK: '198900',
           priceUSD: '110',
           discountPercent: 15,
           isPopular: false,
@@ -97,7 +97,7 @@ class _AccountUpgradePageState extends ConsumerState<AccountUpgradePage> {
           title: 'Enterprise Plan',
           month: 12,
           durationDays: 365,
-          priceMMK: '714000',
+          priceMMK: '351000',
           priceUSD: '220',
           discountPercent: 25,
           isPopular: false,
