@@ -79,6 +79,7 @@ dependencies:
   youtube_player_flutter: ^10.0.1
   restart_app: ^1.10.1
   internet_connection_checker_plus: ^3.1.2
+  shadcn_flutter: ^0.0.55
 
 dev_dependencies:
   flutter_test:

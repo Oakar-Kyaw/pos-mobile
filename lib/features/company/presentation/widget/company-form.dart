@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
@@ -6,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/api/company.api.dart';
 import 'package:pos/features/company/data/model/company.dart';
+import 'package:pos/features/company/presentation/widget/branch-input-register.dart';
 import 'package:pos/localization/company-local.dart';
 import 'package:pos/utils/app-theme.dart';
 import 'package:pos/utils/font-size.dart';
@@ -30,6 +30,8 @@ class _CompanyFormState extends ConsumerState<CompanyForm> {
   final code = TextEditingController();
 
   bool isLoading = false;
+  bool existBranch = false;
+  final List<BranchInputControllers> _branchInputs = [];
 
   @override
   void dispose() {
@@ -39,7 +41,27 @@ class _CompanyFormState extends ConsumerState<CompanyForm> {
     address.dispose();
     phone.dispose();
     code.dispose();
+    for (final branch in _branchInputs) {
+      branch.dispose();
+    }
     super.dispose();
+  }
+
+  void _addBranchInput() {
+    setState(() {
+      _branchInputs.add(BranchInputControllers());
+    });
+  }
+
+  void _removeBranchInput(int index) {
+    if (index < 0 || index >= _branchInputs.length) return;
+    setState(() {
+      final removed = _branchInputs.removeAt(index);
+      removed.dispose();
+      if (existBranch && _branchInputs.isEmpty) {
+        _branchInputs.add(BranchInputControllers());
+      }
+    });
   }
 
   Future<void> submit() async {
@@ -56,11 +78,23 @@ class _CompanyFormState extends ConsumerState<CompanyForm> {
       phone: phone.text.trim(),
       code: code.text.trim(),
     );
+    final payload = json.toJson();
+    if (existBranch) {
+      payload['branch'] = _branchInputs
+          .map(
+            (branch) => {
+              'name': branch.name.text.trim(),
+              'email': branch.email.text.trim(),
+              'password': branch.password.text.trim(),
+            },
+          )
+          .toList();
+    }
 
     try {
       final Company result = await ref
           .read(companyProvider.notifier)
-          .postCompany(json.toJson());
+          .postCompany(payload);
 
       print("Company created: ${result.name}");
 
@@ -253,6 +287,66 @@ class _CompanyFormState extends ConsumerState<CompanyForm> {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              ShadCheckbox(
+                value: existBranch,
+                onChanged: isLoading
+                    ? null
+                    : (value) {
+                        setState(() {
+                          existBranch = value;
+                          if (existBranch && _branchInputs.isEmpty) {
+                            _branchInputs.add(BranchInputControllers());
+                          }
+                          if (!existBranch) {
+                            for (final branch in _branchInputs) {
+                              branch.dispose();
+                            }
+                            _branchInputs.clear();
+                          }
+                        });
+                      },
+              ),
+              const SizedBox(width: 8),
+              Text(
+                CompanyRegisterScreenLocal.companyBranchExists.getString(
+                  context,
+                ),
+                style: TextStyle(
+                  fontSize: FontSizeConfig.body(context),
+                  color: textColor,
+                ),
+              ),
+            ],
+          ),
+          if (existBranch) ...[
+            const SizedBox(height: 12),
+            ...List.generate(_branchInputs.length, (index) {
+              final branch = _branchInputs[index];
+              return BranchInputRegister(
+                textColor: textColor,
+                branchInputs: _branchInputs,
+                isLoading: isLoading,
+                branch: branch,
+                index: index,
+                requiredValidator: requiredValidator,
+                label: label,
+                emailValidator: emailValidator,
+                onRemove: () => _removeBranchInput(index),
+              );
+            }),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ShadButton.outline(
+                onPressed: isLoading ? null : _addBranchInput,
+                child: Text(
+                  "+ ${CompanyRegisterScreenLocal.addBranch.getString(context)}",
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 24),
 
           // ── Submit Button ────────────────────────
