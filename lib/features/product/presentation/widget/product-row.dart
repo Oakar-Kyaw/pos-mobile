@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:pos/core/utils/brand-select.dart';
 import 'package:pos/core/utils/categories-select.dart';
 import 'package:pos/utils/extension.dart';

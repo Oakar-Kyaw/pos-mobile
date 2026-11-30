@@ -1,4 +1,5 @@
 // ─────────────────────────────────────────────
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 // 💳 Closing Report Card
 // ─────────────────────────────────────────────
 import 'package:flutter/material.dart';

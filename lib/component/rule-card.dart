@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:pos/component/accent-bar.dart';
 import 'package:pos/localization/hr-rule-local.dart';

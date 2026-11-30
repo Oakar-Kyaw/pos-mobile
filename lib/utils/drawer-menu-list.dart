@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:pos/localization/customer-local.dart';
 import 'package:pos/localization/drawer-local.dart';
