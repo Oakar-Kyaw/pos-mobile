@@ -57,7 +57,7 @@ class CustomerDrawer {
       builder: (context, ref, _) {
         final user = ref.watch(userStateProvider);
         final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
-        final bgColor = isDark ? kBgDark : kBgLight;
+        final bgColor = isDark ? kBgDark : kHomeCream;
         final textColor = isDark ? kTextDark : kTextLight;
         final subColor = isDark ? kTextSubDark : kTextSubLight;
         final dividerColor = isDark
@@ -76,7 +76,10 @@ class CustomerDrawer {
             : 300.0;
         return Drawer(
           width: widthData,
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+          elevation: 12,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.horizontal(right: Radius.circular(24)),
+          ),
           backgroundColor: bgColor,
           child: Material(
             type: MaterialType.transparency,
@@ -89,8 +92,7 @@ class CustomerDrawer {
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [kBlue, kBlueSecondary],
-                        // colors: [kPrimary, kSecondary],
+                        colors: [kHomeGreen, kHomeInk],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -177,14 +179,13 @@ class CustomerDrawer {
                             leading: Container(
                               padding: const EdgeInsets.all(6),
                               decoration: BoxDecoration(
-                                color: kBlue.withOpacity(0.1),
+                                color: kHomeGreen.withOpacity(0.12),
                                 // color: kPrimary.withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Icon(
                                 isDark ? LucideIcons.sun : LucideIcons.moon,
-                                color: kBlue,
-                                // color: kPrimary,
+                                color: kHomeGreen,
                                 size: 16,
                               ),
                             ),
@@ -225,13 +226,12 @@ class CustomerDrawer {
                               Container(
                                 padding: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(
-                                  color: kPrimary.withOpacity(0.1),
+                                  color: kHomeGreen.withOpacity(0.12),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: const Icon(
                                   LucideIcons.globe,
-                                  color: kBlue,
-                                  // color: kPrimary,
+                                  color: kHomeGreen,
                                   size: 16,
                                 ),
                               ),
@@ -329,8 +329,7 @@ class CustomerDrawer {
                     margin: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [kBlue, kBlueSecondary],
-                        // colors: [kPrimary, kSecondary],
+                        colors: [kHomeGreen, kHomeInk],
                         begin: Alignment.centerLeft,
                         end: Alignment.centerRight,
                       ),
@@ -430,12 +429,10 @@ class CustomerDrawer {
         leading: Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: kBlue.withOpacity(0.1),
-            // color: kPrimary.withOpacity(0.1),
+            color: kHomeGreen.withOpacity(0.12),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(item.icon, color: kBlue, size: 16),
-          // child: Icon(item.icon, color: kPrimary, size: 16),
+          child: Icon(item.icon, color: kHomeGreen, size: 16),
         ),
         title: Text(
           item.label,
@@ -449,8 +446,7 @@ class CustomerDrawer {
           Navigator.pop(context);
           context.pushNamed(item.route);
         },
-        hoverColor: kBlue.withOpacity(0.06),
-        // hoverColor: kPrimary.withOpacity(0.06),
+        hoverColor: kHomeGreen.withOpacity(0.06),
       ),
     );
   }

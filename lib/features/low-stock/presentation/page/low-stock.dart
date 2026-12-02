@@ -59,7 +59,7 @@ class _LowStockPageState extends ConsumerState<LowStockPage> {
   Widget build(BuildContext context) {
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
 
-    final bgColor = isDark ? kBgDark : kBgLight;
+    final bgColor = isDark ? kBgDark : kHomeCream;
     final textColor = isDark ? kTextDark : kTextLight;
     final surfaceColor = isDark ? kSurfaceDark : kSurfaceLight;
 
@@ -94,7 +94,7 @@ class _LowStockPageState extends ConsumerState<LowStockPage> {
                     border: Border.all(
                       color: isDark
                           ? Colors.white.withOpacity(0.08)
-                          : const Color(0xFFE5E7EB),
+                          : kHomeInk.withOpacity(.12),
                     ),
                   ),
                   child: ShadInputFormField(

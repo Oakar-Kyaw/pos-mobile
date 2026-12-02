@@ -16,7 +16,164 @@ import 'package:pos/utils/app-theme.dart';
 import 'package:pos/utils/font-size.dart';
 import 'package:pos/utils/repayment-dialog.dart';
 import 'package:pos/utils/route-constant.dart';
+import 'package:pos/utils/responsive.dart';
 import 'package:pos/utils/shad-toaster.dart';
+
+class VoucherInvoiceRow extends StatelessWidget {
+  const VoucherInvoiceRow({
+    super.key,
+    required this.index,
+    required this.textColor,
+    required this.subColor,
+    required this.voucher,
+    this.onDelete,
+  });
+
+  final int index;
+  final Color textColor;
+  final Color subColor;
+  final VoucherDetailModel voucher;
+  final VoidCallback? onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final isRefund = voucher.isRefund == true;
+    final isPaid = voucher.paidStatus == PaidStatus.paid && !isRefund;
+    final statusColor = isRefund
+        ? const Color(0xFFD99485)
+        : isPaid
+        ? const Color(0xFF92AF7F)
+        : const Color(0xFFD1B171);
+    final status = isRefund
+        ? 'Refunded'
+        : isPaid
+        ? 'Paid'
+        : 'Pending';
+    final customer = voucher.customer?.name ?? '-';
+    final rawCode = voucher.voucherCode ?? '-';
+    final shortCode = rawCode.length > 4
+        ? rawCode.substring(rawCode.length - 4)
+        : rawCode;
+
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 1),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        border: Border(bottom: BorderSide(color: subColor.withOpacity(.12))),
+      ),
+      child: InkWell(
+        onTap: () => context.push(AppRoute.receipt, extra: voucher.id),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              Container(
+                width: 43,
+                height: 49,
+                decoration: BoxDecoration(
+                  color: statusColor.withOpacity(.14),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  isRefund ? Icons.undo_rounded : Icons.receipt_long_outlined,
+                  color: statusColor,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      shortCode,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: Responsive.font(
+                          context,
+                          mobile: 12,
+                          tablet: 13,
+                          desktop: 14,
+                        ),
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      customer,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: subColor,
+                        fontSize: Responsive.font(
+                          context,
+                          mobile: 10,
+                          tablet: 11,
+                          desktop: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${voucher.total.toStringAsFixed(0)} Ks',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: Responsive.font(
+                      context,
+                      mobile: 12,
+                      tablet: 13,
+                      desktop: 14,
+                    ),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                decoration: BoxDecoration(
+                  color: statusColor.withOpacity(.13),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Text(
+                  status,
+                  style: TextStyle(
+                    color: statusColor,
+                    fontSize: Responsive.font(
+                      context,
+                      mobile: 9,
+                      tablet: 10,
+                      desktop: 11,
+                    ),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              if (onDelete != null)
+                IconButton(
+                  onPressed: onDelete,
+                  icon: Icon(Icons.delete_outline, color: subColor, size: 17),
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 26,
+                    minHeight: 26,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class VoucherComponent extends ConsumerStatefulWidget {
   const VoucherComponent({
@@ -193,7 +350,8 @@ class _VoucherComponentState extends ConsumerState<VoucherComponent> {
           child: InkWell(
             onTap: () => context.pushNamed(AppRoute.receipt, extra: voucher.id),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+              padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+              // padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

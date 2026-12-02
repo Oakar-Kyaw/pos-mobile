@@ -21,6 +21,25 @@ mixin BrandScreenLocale {
   static const brandListEmpty = 'brand_list_empty';
   static const selectBrand = 'select_brand';
   static const brandSelectPlaceholder = 'brand_select_placeholder';
+  static const brandEyebrow = 'brand_eyebrow';
+  static const brandHeroTitle = 'brand_hero_title';
+  static const brandAdd = 'brand_add';
+  static const brandSearchPlaceholder = 'brand_search_placeholder';
+  static const brandCollection = 'brand_collection';
+  static const brandProducts = 'brand_products';
+  static const brandViewProducts = 'brand_view_products';
+  static const brandNewName = 'brand_new_name';
+  static const brandAddCollection = 'brand_add_collection';
+  static const brandAddTitle = 'brand_add_title';
+  static const brandEditTitle = 'brand_edit_title';
+  static const brandFormDescription = 'brand_form_description';
+  static const brandCancel = 'brand_cancel';
+  static const brandSave = 'brand_save';
+  static const brandSessionNote = 'brand_session_note';
+  static const brandDeleteTitle = 'brand_delete_title';
+  static const brandDeleteDescription = 'brand_delete_description';
+  static const brandKeep = 'brand_keep';
+  static const brandDeleteConfirm = 'brand_delete_confirm';
 
   static const EN = {
     brandTitle: 'Brands',
@@ -45,6 +64,26 @@ mixin BrandScreenLocale {
     selectBrand: 'Please select brand',
     brandSelectPlaceholder: 'Select brand',
     brandListEmpty: 'No brands found',
+    brandEyebrow: 'A LITTLE MORE ORGANIZED',
+    brandHeroTitle: 'The names on\nyour shelves.',
+    brandAdd: 'Add brand',
+    brandSearchPlaceholder: 'Find a brand...',
+    brandCollection: 'brands in your collection',
+    brandProducts: 'products in your inventory',
+    brandViewProducts: 'View products',
+    brandNewName: 'A new name on the shelf',
+    brandAddCollection: 'Add a brand to your collection',
+    brandAddTitle: 'Add a brand',
+    brandEditTitle: 'Edit brand',
+    brandFormDescription: 'The right details make all the difference.',
+    brandCancel: 'Cancel',
+    brandSave: 'Save brand',
+    brandSessionNote: 'Changes are saved for this demo session only.',
+    brandDeleteTitle: 'A little room for something new?',
+    brandDeleteDescription:
+        'Delete {name}? This removes it from this demo session and can’t be undone.',
+    brandKeep: 'Keep it',
+    brandDeleteConfirm: 'Yes, delete',
   };
 
   static const MM = {
@@ -71,5 +110,25 @@ mixin BrandScreenLocale {
     selectBrand: 'တံဆိပ် ရွေးပါ',
     brandSelectPlaceholder: 'တံဆိပ် ရွေးချယ်ပါ',
     brandListEmpty: 'တံဆိပ် မတွေ့ပါ',
+    brandEyebrow: 'စနစ်တကျ ပိုမိုစီမံပါ',
+    brandHeroTitle: 'သင့်စင်ပေါ်ရှိ\nတံဆိပ်များ',
+    brandAdd: 'တံဆိပ်ထည့်ရန်',
+    brandSearchPlaceholder: 'တံဆိပ်ရှာရန်...',
+    brandCollection: 'တံဆိပ်များ စုစုပေါင်း',
+    brandProducts: 'ကုန်ပစ္စည်းများ',
+    brandViewProducts: 'ကုန်ပစ္စည်းကြည့်ရန်',
+    brandNewName: 'စင်ပေါ်တွင် တံဆိပ်အသစ်',
+    brandAddCollection: 'တံဆိပ်ထည့်ရန် နှိပ်ပါ',
+    brandAddTitle: 'တံဆိပ်ထည့်ရန်',
+    brandEditTitle: 'တံဆိပ်ပြင်ဆင်ရန်',
+    brandFormDescription: 'မှန်ကန်သော အချက်အလက်များဖြင့် စနစ်တကျ စီမံပါ။',
+    brandCancel: 'မလုပ်တော့ပါ',
+    brandSave: 'တံဆိပ်သိမ်းရန်',
+    brandSessionNote: 'ဤစမ်းသပ်မှုအတွက်သာ ပြောင်းလဲမှုများကို သိမ်းဆည်းပါမည်။',
+    brandDeleteTitle: 'အသစ်တစ်ခုအတွက် နေရာလွတ်ပေးမလား?',
+    brandDeleteDescription:
+        '{name} ကို ဖျက်မလား? ဤစမ်းသပ်မှုမှ ဖယ်ရှားပြီး ပြန်ပြင်၍မရပါ။',
+    brandKeep: 'မဖျက်ပါ',
+    brandDeleteConfirm: 'ဖျက်မည်',
   };
 }

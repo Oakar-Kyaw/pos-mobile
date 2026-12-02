@@ -11,12 +11,16 @@ import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:pos/api/product.api.dart';
 import 'package:pos/component/app-bar.dart';
+import 'package:pos/core/utils/bottom-navigation.dart';
 import 'package:pos/core/utils/confirm-dialog.dart';
 import 'package:pos/features/product/presentation/widget/product-form.dart';
 import 'package:pos/localization/product-local.dart';
+import 'package:pos/localization/home-local.dart';
 import 'package:pos/localization/refund-local.dart';
 import 'package:pos/utils/app-theme.dart';
 import 'package:pos/utils/button.dart';
+import 'package:pos/utils/route-constant.dart';
+import 'package:pos/utils/responsive.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 
@@ -448,94 +452,146 @@ class _ProductPageState extends ConsumerState<ProductPage> {
 
     return Scaffold(
       backgroundColor: bgColor,
-      appBar: CustomAppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(LucideIcons.arrowLeft),
-        ),
-        title: ProductScreenLocale.productTitle.getString(context),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                // Expanded(
-                //   child: GradientSubmitButton(
-                //     onPressed: _downloadFromNetwork,
-                //     text: _isDownloading
-                //         ? ProductScreenLocale.downloading.getString(context)
-                //         : ProductScreenLocale.getExcel.getString(context),
-                //     width: double.infinity,
-                //   ),
-                // ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: GradientSubmitButton(
-                    onPressed: _isUploading ? () {} : _uploadExcelFile,
-                    text: _isUploading
-                        ? ProductScreenLocale.uploading.getString(context)
-                        : ProductScreenLocale.uploadExcel.getString(context),
-                    width: double.infinity,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: Column(
+            children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: IconButton(
+                  onPressed: () => context.pop(),
+                  icon: Icon(
+                    Icons.close,
+                    color: isDark ? kTextSubDark : const Color(0xFF93A18B),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Container(
-                  width: 4,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [kPrimary, kSecondary],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    ),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Text(
-                  ProductScreenLocale.productTitle.getString(context),
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? kTextDark : kTextLight,
-                    letterSpacing: -0.2,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: surfaceColor,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: isDark
-                          ? kPrimary.withOpacity(0.1)
-                          : Colors.black.withOpacity(0.06),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: const SingleChildScrollView(
-                  padding: EdgeInsets.all(20),
-                  child: ProductForm(),
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-          ],
+              Expanded(
+                child: Container(
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    color: surfaceColor,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(24),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(isDark ? .22 : .08),
+                        blurRadius: 24,
+                        offset: const Offset(0, -4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(24, 22, 24, 4),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              ProductScreenLocale.organized.getString(context),
+                              style: TextStyle(
+                                color: isDark
+                                    ? kTextSubDark
+                                    : const Color(0xFF9AA88E),
+                                fontSize: 8,
+                                letterSpacing: 1.8,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              ProductScreenLocale.addProduct.getString(context),
+                              style: TextStyle(
+                                color: isDark ? kTextDark : kHomeInk,
+                                fontSize: Responsive.font(
+                                  context,
+                                  mobile: 14,
+                                  tablet: 24,
+                                  desktop: 26,
+                                ),
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: -.8,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              ProductScreenLocale.productDescription.getString(
+                                context,
+                              ),
+                              style: TextStyle(
+                                color: isDark
+                                    ? kTextSubDark
+                                    : const Color(0xFFA0AE98),
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Divider(height: 20, indent: 24, endIndent: 24),
+                      const Expanded(
+                        child: SingleChildScrollView(
+                          padding: EdgeInsets.fromLTRB(14, 0, 14, 28),
+                          child: ProductForm(dialogStyle: true),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _ProductPageBottomNav extends StatelessWidget {
+  const _ProductPageBottomNav({required this.dark});
+  final bool dark;
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(
+      color: dark ? kSurfaceDark : Colors.white,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(dark ? .25 : .06),
+          blurRadius: 14,
+          offset: const Offset(0, -3),
+        ),
+      ],
+    ),
+    child: SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Row(
+          children: [
+            BottomNavItem(
+              icon: LucideIcons.grid2x2,
+              label: HomeScreenLocale.pointOfSale.getString(context),
+              onTap: () => context.go(AppRoute.home),
+            ),
+            BottomNavItem(
+              icon: LucideIcons.receiptText,
+              label: HomeScreenLocale.orders.getString(context),
+              onTap: () => context.pushNamed(AppRoute.vouchers),
+            ),
+            BottomNavItem(
+              icon: LucideIcons.chartNoAxesColumn,
+              label: HomeScreenLocale.overview.getString(context),
+              selected: true,
+              onTap: () => context.pushNamed(AppRoute.income),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

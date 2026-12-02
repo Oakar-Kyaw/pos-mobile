@@ -1,6 +1,19 @@
 mixin ProductScreenLocale {
   static const productTitle = 'product_title';
   static const productDescription = 'product_description';
+  static const organized = 'product_organized';
+  static const heroTitle = 'product_hero_title';
+  static const addProductSubtitle = 'product_add_subtitle';
+  static const totalProducts = 'product_total_products';
+  static const lowStockLabel = 'product_low_stock_label';
+  static const uncategorized = 'product_uncategorized';
+  static const navHome = 'product_nav_home';
+  static const navProducts = 'product_nav_products';
+  static const navInvoices = 'product_nav_invoices';
+  static const navMore = 'product_nav_more';
+  static const moreTitle = 'product_more_title';
+  static const settings = 'product_settings';
+  static const needHelp = 'product_need_help';
 
   static const productListEmpty = 'product_list_empty';
   static const addProduct = 'product_add';
@@ -102,6 +115,19 @@ mixin ProductScreenLocale {
   static const EN = {
     productTitle: 'Products',
     productDescription: 'Manage your products here',
+    organized: 'A LITTLE MORE ORGANIZED',
+    heroTitle: 'A place for every\nproduct.',
+    addProductSubtitle: 'The right details make all the difference.',
+    totalProducts: 'total products',
+    lowStockLabel: 'low stock',
+    uncategorized: 'Uncategorized',
+    navHome: 'Home',
+    navProducts: 'Products',
+    navInvoices: 'Invoices',
+    navMore: 'More',
+    moreTitle: 'A little more.',
+    settings: 'Settings',
+    needHelp: 'Need a little help?',
 
     productListEmpty: 'No products found',
     addProduct: 'Add Product',
@@ -206,9 +232,22 @@ mixin ProductScreenLocale {
   static const MM = {
     productTitle: 'ကုန်ပစ္စည်း',
     productDescription: 'ကုန်ပစ္စည်းများကို ဒီနေရာတွင် စီမံခန့်ခွဲနိုင်ပါသည်',
+    organized: 'ပိုမို စနစ်တကျ စီမံရန်',
+    heroTitle: 'ကုန်ပစ္စည်းတိုင်းအတွက်\nနေရာတစ်ခု',
+    addProductSubtitle: 'မှန်ကန်သော အချက်အလက်များဖြင့် စနစ်တကျ စီမံပါ။',
+    totalProducts: 'ကုန်ပစ္စည်း စုစုပေါင်း',
+    lowStockLabel: 'လက်ကျန်နည်း',
+    uncategorized: 'အမျိုးအစား မသတ်မှတ်ရသေးပါ',
+    navHome: 'ပင်မ',
+    navProducts: 'ကုန်ပစ္စည်း',
+    navInvoices: 'ဘောင်ချာ',
+    navMore: 'အခြား',
+    moreTitle: 'နောက်ထပ် လုပ်ဆောင်ချက်များ',
+    settings: 'ဆက်တင်များ',
+    needHelp: 'အကူအညီ လိုအပ်ပါသလား',
 
     productListEmpty: 'ကုန်ပစ္စည်း မတွေ့ပါ',
-    addProduct: 'ကုန်ပစ္စည်း အသစ်ထည့်မည်',
+    addProduct: 'အသစ်ထည့်',
     editProduct: 'ကုန်ပစ္စည်း ပြင်ဆင်မည်',
     deleteProduct: 'ကုန်ပစ္စည်း ဖျက်မည်',
 

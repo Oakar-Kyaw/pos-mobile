@@ -60,11 +60,22 @@ class VoucherDetailNotifier extends Notifier<VoucherDetailModel?> {
   }
 
   void addItem(ItemModel item) {
-    if (state != null) {
-      List<ItemModel> items = [...state!.items, item];
-      state = state!.copyWith(items: items);
-      calculate();
-    }
+    final current = state;
+    if (current == null) return;
+
+    final existing = current.items.any((entry) => entry.id == item.id);
+    final items = existing
+        ? current.items
+              .map(
+                (entry) => entry.id == item.id
+                    ? entry.copyWith(quantity: entry.quantity + item.quantity)
+                    : entry,
+              )
+              .toList()
+        : [...current.items, item];
+
+    state = current.copyWith(items: items);
+    calculate();
   }
 
   void removeItem(int id) {

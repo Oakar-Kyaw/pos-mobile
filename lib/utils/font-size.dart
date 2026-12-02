@@ -15,20 +15,15 @@ class FontSizeConfig {
   }
 
   // ---------- Title (1 အကြီးဆုံး → 5 အသေးဆုံး) ----------
-  static double title1(BuildContext context) =>
-      _pick(context, mobile: 16.0, tablet: 18.0, desktop: 22.0);
+  static double title1(BuildContext context) => 12.0;
 
-  static double title2(BuildContext context) =>
-      _pick(context, mobile: 14.0, tablet: 15.0, desktop: 18.0);
+  static double title2(BuildContext context) => 12.0;
 
-  static double title3(BuildContext context) =>
-      _pick(context, mobile: 13.0, tablet: 14.0, desktop: 16.0);
+  static double title3(BuildContext context) => 12.0;
 
-  static double title4(BuildContext context) =>
-      _pick(context, mobile: 12.0, tablet: 13.0, desktop: 15.0);
+  static double title4(BuildContext context) => 12.0;
 
-  static double title5(BuildContext context) =>
-      _pick(context, mobile: 11.0, tablet: 12.0, desktop: 14.0);
+  static double title5(BuildContext context) => 12.0;
 
   /// အရင်ကုဒ်တွေ မပျက်အောင် ထားထားတာ
   static double title(BuildContext context) => title2(context);

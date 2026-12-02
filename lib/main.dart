@@ -6,12 +6,14 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/service/firebase-service.dart';
+import 'package:pos/core/utils/bottom-navigation.dart';
 import 'package:pos/core/widgets/app-local-notification.dart';
 import 'package:pos/core/widgets/no-internet.dart';
 import 'package:pos/localization/localization.dart';
 import 'package:pos/utils/app-theme.dart';
 import 'package:pos/utils/font-size.dart';
 import 'package:pos/utils/go-router.dart';
+import 'package:pos/utils/route-constant.dart';
 import 'package:pos/utils/secure-storage.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart';
@@ -217,10 +219,13 @@ class _MyAppState extends ConsumerState<MyApp> {
             final responsiveTextTheme = baseTheme.textTheme.copyWith(
               // Title
               titleLarge: baseTheme.textTheme.titleLarge?.copyWith(
-                fontSize: FontSizeConfig.title1(context),
+                fontSize: 12,
               ),
               titleMedium: baseTheme.textTheme.titleMedium?.copyWith(
-                fontSize: FontSizeConfig.title2(context),
+                fontSize: 12,
+              ),
+              titleSmall: baseTheme.textTheme.titleSmall?.copyWith(
+                fontSize: 12,
               ),
 
               // Body
@@ -235,6 +240,15 @@ class _MyAppState extends ConsumerState<MyApp> {
               ),
             );
 
+            final currentPath =
+                router.routerDelegate.currentConfiguration.uri.path;
+            const pagesWithOwnNavigation = <String>{};
+            final showGlobalNavigation =
+                !pagesWithOwnNavigation.contains(currentPath) &&
+                currentPath != AppRoute.login &&
+                currentPath != AppRoute.splash &&
+                currentPath != AppRoute.companyProfile;
+
             return Theme(
               data: baseTheme.copyWith(
                 textTheme: responsiveTextTheme,
@@ -243,7 +257,18 @@ class _MyAppState extends ConsumerState<MyApp> {
                   size: FontSizeConfig.iconSize1(context),
                 ),
               ),
-              child: ShadToaster(child: NoInternetBanner(child: child!)),
+              child: ShadToaster(
+                child: NoInternetBanner(
+                  child: showGlobalNavigation
+                      ? Column(
+                          children: [
+                            Expanded(child: child!),
+                            AppBottomNavigation(router: router),
+                          ],
+                        )
+                      : child!,
+                ),
+              ),
             );
           },
         );

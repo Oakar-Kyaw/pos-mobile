@@ -14,6 +14,7 @@ class BrandSelect extends ConsumerStatefulWidget {
     this.allBrands = true,
     this.noSelect = true,
     this.initialValue,
+    this.borderless = false,
   });
   final ValueChanged<String?> onChanged;
 
@@ -25,6 +26,7 @@ class BrandSelect extends ConsumerStatefulWidget {
 
   //initial value
   final String? initialValue;
+  final bool borderless;
 
   @override
   ConsumerState<BrandSelect> createState() => _BrandSelectState();
@@ -99,6 +101,7 @@ class _BrandSelectState extends ConsumerState<BrandSelect> {
             BrandScreenLocale.brandSelectPlaceholder.getString(context),
           ),
           onChanged: _onChanged,
+          decoration: widget.borderless ? ShadDecoration.none : null,
           selectedOptionBuilder: (context, value) {
             final option = shadOptions.firstWhere(
               (o) => o.value == value,

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/api/account.api.dart';
 import 'package:pos/localization/payment-local.dart';
 import 'package:pos/models/payment-data.dart';
 import 'package:pos/utils/app-theme.dart';
-import 'package:pos/utils/button.dart';
 import 'package:pos/utils/font-size.dart';
 import 'package:pos/utils/shad-toaster.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -14,8 +12,9 @@ import 'package:pos/localization/payment-data-local.dart';
 
 class AccountForm extends ConsumerStatefulWidget {
   final PaymentData? existedData;
-  final VoidCallback? onSaved;
-  const AccountForm({super.key, this.existedData, this.onSaved});
+  final Future<void> Function()? onSaved;
+  final VoidCallback? onCancel;
+  const AccountForm({super.key, this.existedData, this.onSaved, this.onCancel});
 
   @override
   ConsumerState<AccountForm> createState() => _AccountFormState();
@@ -50,16 +49,19 @@ class _AccountFormState extends ConsumerState<AccountForm> {
   void _fillForm() {
     final data = widget.existedData;
 
-    if (data == null) return;
+    if (data == null) {
+      accountType = 'CASH';
+      balanceController.text = '0';
+      return;
+    }
 
     accountNameController.text = data.accountName;
-    accountNumberController.text = data.accountNumber!;
+    accountNumberController.text = data.accountNumber ?? '';
     balanceController.text = data.balance.toString();
     accountType = data.accountType;
   }
 
   Future<void> submit() async {
-    print("subbit");
     if (isSubmitting) return;
 
     if (!_formKey.currentState!.validate()) return;
@@ -101,7 +103,7 @@ class _AccountFormState extends ConsumerState<AccountForm> {
       balanceController.clear();
       setState(() => accountType = "CASH");
 
-      widget.onSaved?.call(); // notify parent
+      await widget.onSaved?.call(); // notify parent
 
       ShowToast(
         context,
@@ -126,7 +128,7 @@ class _AccountFormState extends ConsumerState<AccountForm> {
       );
     }
 
-    setState(() => isSubmitting = false);
+    if (mounted) setState(() => isSubmitting = false);
   }
 
   String? requiredValidator(String? value, BuildContext context) {
@@ -139,8 +141,6 @@ class _AccountFormState extends ConsumerState<AccountForm> {
   @override
   Widget build(BuildContext context) {
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
-    final textColor = isDark ? kTextDark : kTextLight;
-    final subColor = isDark ? kTextSubDark : kTextSubLight;
     final paymentMethodCollections = {
       'CASH': PaymentScreenLocale.paymentCash.getString(context),
       'BANK': PaymentScreenLocale.paymentBank.getString(context),
@@ -153,15 +153,22 @@ class _AccountFormState extends ConsumerState<AccountForm> {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: FontSizeConfig.body(context),
+          fontSize: 12,
           fontWeight: FontWeight.w600,
-          color: textColor,
+          color: isDark ? kTextDark : const Color(0xFF789174),
         ),
       ),
     );
 
-    Widget placeholder(String text) =>
-        Text(text, style: TextStyle(fontSize: FontSizeConfig.body(context)));
+    Widget placeholder(String text) => Text(
+      text,
+      style: const TextStyle(fontSize: 13, color: Color(0xFFB0BBA9)),
+    );
+
+    final inputStyle = TextStyle(
+      fontSize: 16,
+      color: isDark ? kTextDark : kHomeInk,
+    );
 
     //  print("exist data is: ${widget.existedData?.accountType}");
     return ShadForm(
@@ -173,11 +180,12 @@ class _AccountFormState extends ConsumerState<AccountForm> {
             controller: accountNameController,
             validator: (v) => requiredValidator(v, context),
             label: label(PaymentDataLocale.bankName.getString(context)),
+            style: inputStyle,
             placeholder: placeholder(
-              PaymentDataLocale.bankName.getString(context),
+              PaymentDataLocale.accountNamePlaceholder.getString(context),
             ),
           ),
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
 
           /// ── Account Number ─────────────────
           ShadInputFormField(
@@ -185,77 +193,138 @@ class _AccountFormState extends ConsumerState<AccountForm> {
             validator: (v) => requiredValidator(v, context),
             keyboardType: TextInputType.number,
             label: label(PaymentDataLocale.accountNumber.getString(context)),
+            style: inputStyle,
             placeholder: placeholder(
-              PaymentDataLocale.accountNumber.getString(context),
+              PaymentDataLocale.accountNumberPlaceholder.getString(context),
             ),
           ),
           const SizedBox(height: 20),
 
-          /// ── Account Balance ─────────────────
-          ShadInputFormField(
-            controller: balanceController,
-            validator: (v) => requiredValidator(v, context),
-            keyboardType: TextInputType.number,
-            label: label(PaymentDataLocale.balance.getString(context)),
-            placeholder: placeholder(
-              PaymentDataLocale.balance.getString(context),
-            ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    label(PaymentDataLocale.type.getString(context)),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ShadSelect<String>(
+                        initialValue: widget.existedData?.accountType ?? 'CASH',
+                        minWidth: 0,
+                        maxWidth: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 14,
+                        ),
+                        selectedOptionBuilder: (context, value) => Text(
+                          paymentMethodCollections[value] ?? value,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: inputStyle.copyWith(fontSize: 13),
+                        ),
+                        onChanged: (value) {
+                          if (value == null) return;
+                          setState(() => accountType = value);
+                        },
+                        options: paymentMethodCollections.entries.map(
+                          (e) => ShadOption(
+                            value: e.key,
+                            child: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    _paymentIcon(e.key),
+                                    size: 16,
+                                    color: kHomeGreen,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Text(e.value),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: ShadInputFormField(
+                  controller: balanceController,
+                  validator: (v) => requiredValidator(v, context),
+                  keyboardType: TextInputType.number,
+                  label: label(
+                    PaymentDataLocale.balanceLabel.getString(context),
+                  ),
+                  style: inputStyle,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
+                  scrollPadding: const EdgeInsets.only(bottom: 180),
+                  placeholder: placeholder('0'),
+                ),
+              ),
+            ],
           ),
+
           const SizedBox(height: 20),
 
-          /// ── Account Type ───────────────────
-          ShadSelect<String>(
-            initialValue: widget.existedData != null
-                ? paymentMethodCollections[widget.existedData!.accountType]
-                : null,
-            minWidth: double.infinity,
-            placeholder: Text(
-              PaymentDataLocale.type.getString(context),
-              style: TextStyle(color: subColor),
-            ),
-            selectedOptionBuilder: (context, value) =>
-                widget.existedData != null
-                ? Text(
-                    paymentMethodCollections[widget.existedData!.accountType]!,
-                  )
-                : Text(paymentMethodCollections[value]!),
-            onChanged: (value) {
-              if (value == null) return;
-              setState(() => accountType = value);
-            },
-            options: paymentMethodCollections.entries.map(
-              (e) => ShadOption(
-                value: e.key,
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Row(
-                    children: [
-                      Icon(_paymentIcon(e.key), size: 16, color: kPrimary),
-                      const SizedBox(width: 10),
-                      Text(e.value),
-                    ],
+          Row(
+            children: [
+              if (widget.onCancel != null) ...[
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: isSubmitting ? null : widget.onCancel,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF82917D),
+                      side: const BorderSide(color: Color(0xFFE0E7D8)),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                    ),
+                    child: Text(PaymentDataLocale.cancel.getString(context)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: isSubmitting ? null : submit,
+                  icon: isSubmitting
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.check, size: 17),
+                  label: Text(
+                    widget.existedData != null
+                        ? PaymentDataLocale.editButton.getString(context)
+                        : PaymentDataLocale.saveButton.getString(context),
+                  ),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: kHomeGreen,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(9),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-
-          const SizedBox(height: 20),
-
-          /// ── Submit Button ─────────────────
-          GradientSubmitButton(
-            isSubmitting: isSubmitting,
-            onPressed: () {
-              if (!isSubmitting) submit();
-              setState(() {
-                isSubmitting = true;
-              });
-              return;
-            },
-            text: widget.existedData != null
-                ? PaymentDataLocale.editButton.getString(context)
-                : PaymentDataLocale.saveButton.getString(context),
-            width: double.infinity,
+            ],
           ),
         ],
       ),

@@ -15,22 +15,33 @@ class DateRangeSelect extends ConsumerStatefulWidget {
 class _DateRangeSelectState extends ConsumerState<DateRangeSelect> {
   @override
   Widget build(BuildContext context) {
-    return ShadDatePicker.range(
-      placeholder: Text(GeneralScreenLocale.selectDateRange.getString(context)),
-      onRangeChanged: (value) {
-        if (!mounted || value == null) {
-          return;
-        }
-        final start = value.start;
-        final end = value.end;
+    return LayoutBuilder(
+      builder: (context, constraints) => ShadDatePicker.range(
+        width: constraints.maxWidth,
+        buttonDecoration: ShadDecoration.none,
+        placeholder: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            GeneralScreenLocale.selectDateRange.getString(context),
+            maxLines: 1,
+          ),
+        ),
+        onRangeChanged: (value) {
+          if (!mounted || value == null) {
+            return;
+          }
+          final start = value.start;
+          final end = value.end;
 
-        debugPrint('Start Date: $start');
-        debugPrint('End Date: $end');
+          debugPrint('Start Date: $start');
+          debugPrint('End Date: $end');
 
-        ref.read(selectedDataStateProvider.notifier).setStartDate(start);
+          ref.read(selectedDataStateProvider.notifier).setStartDate(start);
 
-        ref.read(selectedDataStateProvider.notifier).setEndDate(end);
-      },
+          ref.read(selectedDataStateProvider.notifier).setEndDate(end);
+        },
+      ),
     );
   }
 }

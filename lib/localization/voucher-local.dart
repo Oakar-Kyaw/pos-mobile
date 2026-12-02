@@ -46,6 +46,8 @@ mixin VoucherScreenLocale {
   static const receiptNo = 'voucher_receipt_no';
   static const receiptDate = 'voucher_receipt_date';
   static const salesperson = 'voucher_salesperson';
+  static const invoiceHeroTitle = 'voucher_invoice_hero_title';
+  static const invoiceHeroDescription = 'voucher_invoice_hero_description';
 
   // Customer Keys
   static const customerOptional = 'voucher_customer_optional';
@@ -106,6 +108,9 @@ mixin VoucherScreenLocale {
     receiptNo: 'Receipt No.',
     receiptDate: 'Receipt Date',
     salesperson: 'Salesperson',
+    invoiceHeroTitle: 'Every sale, beautifully in\norder.',
+    invoiceHeroDescription:
+        'A clear picture of what’s paid and what’s on its way.',
 
     // Customer EN
     customerOptional: 'Customer (optional)',
@@ -168,6 +173,9 @@ mixin VoucherScreenLocale {
     receiptNo: 'ပြေစာ အမှတ်',
     receiptDate: 'ပြေစာ ရက်စွဲ',
     salesperson: 'အရောင်းဝန်ထမ်း',
+    invoiceHeroTitle: 'ရောင်းချမှုတိုင်းကို စနစ်တကျ စီမံပါ။',
+    invoiceHeroDescription:
+        'ပေးချေပြီးမှုနှင့် ဆက်လက်ပေးချေရမည့်အရာများကို ကြည့်ရှုပါ။',
 
     // Customer MM
     customerOptional: 'ဖောက်သည် (မထည့်လည်းရ)',

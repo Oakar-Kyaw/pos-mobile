@@ -121,7 +121,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
-    final bgColor = isDark ? kBgDark : kBgLight;
+    final bgColor = isDark ? kBgDark : kHomeCream;
     final textColor = isDark ? kTextDark : kTextLight;
     final subColor = isDark ? kTextSubDark : kTextSubLight;
 
@@ -141,14 +141,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     height: 72,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [kPrimary, kSecondary],
+                        colors: [kHomeGreen, kHomeInk],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: kPrimary.withOpacity(0.35),
+                          color: kHomeGreen.withOpacity(0.35),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),
@@ -284,14 +284,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             child: DecoratedBox(
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [kPrimary, kSecondary],
+                                  colors: [kHomeGreen, kHomeInk],
                                   begin: Alignment.centerLeft,
                                   end: Alignment.centerRight,
                                 ),
                                 borderRadius: BorderRadius.circular(10),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: kPrimary.withOpacity(0.35),
+                                    color: kHomeGreen.withOpacity(0.35),
                                     blurRadius: 14,
                                     offset: const Offset(0, 5),
                                   ),

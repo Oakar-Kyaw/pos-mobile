@@ -13,6 +13,11 @@ mixin HomeScreenLocale {
 
   static const pleaseAddProduct = 'please_add_product';
   static const noInternet = 'no_internet';
+  static const greetingMorning = 'greeting_morning';
+  static const greetingEvening = 'greeting_evening';
+  static const pointOfSale = 'point_of_sale';
+  static const orders = 'orders';
+  static const overview = 'overview';
 
   static const EN = {
     homeTitle: 'POS',
@@ -29,6 +34,11 @@ mixin HomeScreenLocale {
 
     pleaseAddProduct: 'Please add product to create voucher',
     noInternet: 'No internet connection',
+    greetingMorning: 'Good morning',
+    greetingEvening: 'Good evening',
+    pointOfSale: 'Point of sale',
+    orders: 'Orders',
+    overview: 'Overview',
   };
 
   static const MM = {
@@ -46,5 +56,10 @@ mixin HomeScreenLocale {
 
     pleaseAddProduct: 'Voucher ဖန်တီးရန် ပစ္စည်းထည့်ပေးပါ',
     noInternet: 'အင်တာနက်လိုင်း မရှိပါ',
+    greetingMorning: 'မင်္ဂလာနံနက်ခင်းပါ',
+    greetingEvening: 'မင်္ဂလာညနေခင်းပါ',
+    pointOfSale: 'အရောင်းနေရာ',
+    orders: 'အော်ဒါများ',
+    overview: 'အနှစ်ချုပ်',
   };
 }

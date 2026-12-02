@@ -20,9 +20,18 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:pos/utils/font-size.dart';
 import 'package:pos/localization/product-local.dart';
 import 'package:pos/localization/category-local.dart';
+import 'package:pos/models/product.dart';
 
 class ProductForm extends ConsumerStatefulWidget {
-  const ProductForm({super.key});
+  const ProductForm({
+    super.key,
+    this.dialogStyle = false,
+    this.product,
+    this.onSaved,
+  });
+  final bool dialogStyle;
+  final Product? product;
+  final VoidCallback? onSaved;
 
   @override
   ConsumerState<ProductForm> createState() => _ProductFormState();
@@ -48,6 +57,26 @@ class _ProductFormState extends ConsumerState<ProductForm> {
   int? categoryId;
   int? brandId;
   String? barCodeString;
+
+  @override
+  void initState() {
+    super.initState();
+    final product = widget.product;
+    if (product != null) {
+      nameCtrl.text = product.name;
+      codeCtrl.text = product.code;
+      barcodeCtrl.text = product.barcode ?? '';
+      barCodeString = product.barcode;
+      descriptionCtrl.text = product.description ?? '';
+      priceCtrl.text = product.price.toString();
+      costPriceCtrl.text = product.costPrice?.toString() ?? '';
+      stockCtrl.text = product.stock.toString();
+      minStockCtrl.text = product.minStock?.toString() ?? '';
+      categoryId = product.categoryId;
+      brandId = product.brandId;
+      isActive = product.isActive;
+    }
+  }
 
   void uploadPhoto() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(
@@ -113,7 +142,7 @@ class _ProductFormState extends ConsumerState<ProductForm> {
       final productPayload = {
         "name": nameCtrl.text.trim(),
         "code": codeCtrl.text.trim(),
-        "barcode": barCodeString,
+        "barcode": barCodeString ?? barcodeCtrl.text.trim(),
         "description": descriptionCtrl.text.trim(),
         "price": double.tryParse(priceCtrl.text) ?? 0,
         "costPrice": costPriceCtrl.text.isEmpty
@@ -145,17 +174,32 @@ class _ProductFormState extends ConsumerState<ProductForm> {
         );
       }
 
-      await ref.read(productProvider.notifier).postProduct(formData);
+      final product = widget.product;
+      if (product == null) {
+        await ref.read(productProvider.notifier).postProduct(formData);
+      } else {
+        await ref
+            .read(productProvider.notifier)
+            .editProductById(product.id, formData);
+      }
 
       if (mounted) {
         ShowToast(
           context,
           description: Text(
-            ProductScreenLocale.success.getString(context),
+            (product == null
+                    ? ProductScreenLocale.success
+                    : ProductScreenLocale.productEditSaved)
+                .getString(context),
             style: TextStyle(color: kGreen),
           ),
         );
-        _clearForm();
+        if (product == null) {
+          _clearForm();
+        } else {
+          widget.onSaved?.call();
+          Navigator.of(context).pop();
+        }
       }
     } on DioException catch (e) {
       String message = "Something went wrong";
@@ -203,7 +247,7 @@ class _ProductFormState extends ConsumerState<ProductForm> {
 
   @override
   Widget build(BuildContext context) {
-    final cateAsync = ref.watch(categoryProvider);
+    final dialogStyle = widget.dialogStyle;
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
     final labelColor = isDark ? kTextDark : kTextLight;
     final subColor = isDark ? kTextSubDark : kTextSubLight;
@@ -223,77 +267,27 @@ class _ProductFormState extends ConsumerState<ProductForm> {
             placeholder: ProductScreenLocale.productNamePlaceholder,
             controller: nameCtrl,
             labelColor: labelColor,
+            dialogStyle: dialogStyle,
           ),
 
           customGap(),
 
-          /// Brand
-          Padding(
-            padding: const EdgeInsets.only(left: 10, bottom: 5),
-            child: customLabel(
-              context,
-              BrandScreenLocale.brandTitle,
-              labelColor,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 10, bottom: 5),
-            child: SizedBox(
-              width: double.infinity,
-              child: BrandSelect(
-                onChanged: (v) {
-                  if (v == null) return;
-                  setState(() {
-                    brandId = int.tryParse(v);
-                  });
-                },
-                allBrands: false,
-              ),
-            ),
-          ),
+          if (dialogStyle)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: _buildBrandField(context, labelColor, true)),
+                const SizedBox(width: 8),
+                Expanded(child: _buildCategoryField(context, labelColor, true)),
+              ],
+            )
+          else ...[
+            _buildBrandField(context, labelColor, false),
+            customGap(),
+            _buildCategoryField(context, labelColor, false),
+          ],
 
-          customGap(),
-
-          /// Category
-          Padding(
-            padding: const EdgeInsets.only(left: 10, bottom: 5),
-            child: customLabel(
-              context,
-              CategoryScreenLocale.categoryName,
-              labelColor,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: cateAsync.when(
-              data: (data) => SizedBox(
-                width: double.infinity,
-                child: ShadSelect<Category>(
-                  placeholder: Text(
-                    CategoryScreenLocale.selectCategory.getString(context),
-                  ),
-                  options: data
-                      .map((e) => ShadOption(value: e, child: Text(e.title)))
-                      .toList(),
-                  selectedOptionBuilder: (context, value) => Text(value.title),
-                  onChanged: (value) {
-                    setState(() => categoryId = value?.id);
-                  },
-                ),
-              ),
-
-              error: (error, stackTrace) => const SizedBox(),
-              loading: () => const Center(
-                child: SizedBox(
-                  height: 16,
-                  width: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              ),
-            ),
-          ),
-
-          customGap(),
+          customGap(height: dialogStyle ? 8 : 20),
 
           /// Product Code
           customInput(
@@ -302,6 +296,7 @@ class _ProductFormState extends ConsumerState<ProductForm> {
             placeholder: ProductScreenLocale.productCodePlaceholder,
             controller: codeCtrl,
             labelColor: labelColor,
+            dialogStyle: dialogStyle,
           ),
 
           customGap(),
@@ -457,92 +452,279 @@ class _ProductFormState extends ConsumerState<ProductForm> {
 
           customGap(),
 
-          /// Price
-          customInput(
-            context,
-            label: ProductScreenLocale.productPrice,
-            placeholder: ProductScreenLocale.productPricePlaceholder,
-            controller: priceCtrl,
-            keyboardType: TextInputType.number,
-            labelColor: labelColor,
-          ),
+          if (dialogStyle) ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: customInput(
+                    context,
+                    label: ProductScreenLocale.productPrice,
+                    placeholder: ProductScreenLocale.productPricePlaceholder,
+                    controller: priceCtrl,
+                    keyboardType: TextInputType.number,
+                    labelColor: labelColor,
+                    dialogStyle: true,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: customInput(
+                    context,
+                    label: ProductScreenLocale.productCostPrice,
+                    placeholder:
+                        ProductScreenLocale.productCostPricePlaceholder,
+                    controller: costPriceCtrl,
+                    keyboardType: TextInputType.number,
+                    labelColor: labelColor,
+                    dialogStyle: true,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: customInput(
+                    context,
+                    label: ProductScreenLocale.productStock,
+                    placeholder: ProductScreenLocale.productStockPlaceholder,
+                    controller: stockCtrl,
+                    keyboardType: TextInputType.number,
+                    labelColor: labelColor,
+                    dialogStyle: true,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: customInput(
+                    context,
+                    label: ProductScreenLocale.minStock,
+                    placeholder: ProductScreenLocale.minStockPlaceholder,
+                    controller: minStockCtrl,
+                    keyboardType: TextInputType.number,
+                    labelColor: labelColor,
+                    dialogStyle: true,
+                  ),
+                ),
+              ],
+            ),
+          ] else ...[
+            customInput(
+              context,
+              label: ProductScreenLocale.productPrice,
+              placeholder: ProductScreenLocale.productPricePlaceholder,
+              controller: priceCtrl,
+              keyboardType: TextInputType.number,
+              labelColor: labelColor,
+            ),
+            customGap(),
+            customInput(
+              context,
+              label: ProductScreenLocale.productCostPrice,
+              placeholder: ProductScreenLocale.productCostPricePlaceholder,
+              controller: costPriceCtrl,
+              keyboardType: TextInputType.number,
+              labelColor: labelColor,
+            ),
+            customGap(),
+            customInput(
+              context,
+              label: ProductScreenLocale.productStock,
+              placeholder: ProductScreenLocale.productStockPlaceholder,
+              controller: stockCtrl,
+              keyboardType: TextInputType.number,
+              labelColor: labelColor,
+            ),
+            customGap(),
+            customInput(
+              context,
+              label: ProductScreenLocale.minStock,
+              placeholder: ProductScreenLocale.minStockPlaceholder,
+              controller: minStockCtrl,
+              keyboardType: TextInputType.number,
+              labelColor: labelColor,
+            ),
+          ],
 
-          customGap(),
-
-          /// Cost Price
-          customInput(
-            context,
-            label: ProductScreenLocale.productCostPrice,
-            placeholder: ProductScreenLocale.productCostPricePlaceholder,
-            controller: costPriceCtrl,
-            keyboardType: TextInputType.number,
-            labelColor: labelColor,
-          ),
-
-          customGap(),
-
-          /// Stock
-          customInput(
-            context,
-            label: ProductScreenLocale.productStock,
-            placeholder: ProductScreenLocale.productStockPlaceholder,
-            controller: stockCtrl,
-            keyboardType: TextInputType.number,
-            labelColor: labelColor,
-          ),
-
-          customGap(),
-
-          /// Min Stock
-          customInput(
-            context,
-            label: ProductScreenLocale.minStock,
-            placeholder: ProductScreenLocale.minStockPlaceholder,
-            controller: minStockCtrl,
-            keyboardType: TextInputType.number,
-            labelColor: labelColor,
-          ),
-
-          customGap(),
+          customGap(height: dialogStyle ? 10 : 20),
 
           /// Submit Button
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: SizedBox(
-              width: double.infinity,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: isLoading
-                        ? [Colors.grey, Colors.grey.shade400]
-                        : [kPrimary, kSecondary],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: ShadButton(
-                  backgroundColor: Colors.transparent,
-                  onPressed: isLoading ? null : _submit,
-                  child: isLoading
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
-                          ),
-                        )
-                      : Text(
-                          ProductScreenLocale.addProduct.getString(context),
-                          style: const TextStyle(color: Colors.white),
+          if (dialogStyle)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: const Color(0xFF9AA88E),
+                        minimumSize: const Size.fromHeight(52),
+                        side: const BorderSide(color: Color(0xFFDCE8D5)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
                         ),
+                      ),
+                      child: Text(
+                        ProductScreenLocale.cancel.getString(context),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: isLoading ? null : _submit,
+                      icon: isLoading
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : const Icon(Icons.check, size: 18),
+                      label: Text(
+                        (widget.product == null
+                                ? ProductScreenLocale.addProduct
+                                : ProductScreenLocale.saveEdit)
+                            .getString(context),
+                      ),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: kHomeGreen,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(52),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: SizedBox(
+                width: double.infinity,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: isLoading
+                          ? [Colors.grey, Colors.grey.shade400]
+                          : [kPrimary, kSecondary],
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: ShadButton(
+                    backgroundColor: Colors.transparent,
+                    onPressed: isLoading ? null : _submit,
+                    child: isLoading
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : Text(
+                            ProductScreenLocale.addProduct.getString(context),
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBrandField(
+    BuildContext context,
+    Color labelColor,
+    bool dialogStyle,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 10, bottom: 5),
+          child: customLabel(
+            context,
+            BrandScreenLocale.brandTitle,
+            dialogStyle ? kHomeGreen : labelColor,
+            fontSize: dialogStyle ? 11 : null,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: BrandSelect(
+            onChanged: (v) {
+              if (v == null) return;
+              setState(() => brandId = int.tryParse(v));
+            },
+            allBrands: false,
+            borderless: dialogStyle,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCategoryField(
+    BuildContext context,
+    Color labelColor,
+    bool dialogStyle,
+  ) {
+    final categoriesAsync = ref.watch(categoryProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 10, bottom: 5),
+          child: customLabel(
+            context,
+            CategoryScreenLocale.categoryName,
+            dialogStyle ? kHomeGreen : labelColor,
+            fontSize: dialogStyle ? 11 : null,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: categoriesAsync.when(
+            data: (data) => ShadSelect<Category>(
+              placeholder: Text(
+                CategoryScreenLocale.selectCategory.getString(context),
+              ),
+              options: data
+                  .map((e) => ShadOption(value: e, child: Text(e.title)))
+                  .toList(),
+              selectedOptionBuilder: (context, value) => Text(value.title),
+              decoration: dialogStyle ? ShadDecoration.none : null,
+              onChanged: (value) => setState(() => categoryId = value?.id),
+            ),
+            error: (error, stackTrace) => const SizedBox(),
+            loading: () => const SizedBox(
+              height: 38,
+              child: Center(
+                child: SizedBox(
+                  height: 16,
+                  width: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -32,7 +32,7 @@ class NotificationCard extends StatelessWidget {
       case NotificationType.error:
         return kRed;
       case NotificationType.info:
-        return kPrimary;
+        return kHomeGreen;
     }
   }
 
@@ -85,7 +85,7 @@ class NotificationCard extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: isDark
-                    ? kPrimary.withOpacity(0.06)
+                    ? kHomeGreen.withOpacity(0.06)
                     : Colors.black.withOpacity(0.04),
                 blurRadius: 8,
                 offset: const Offset(0, 3),

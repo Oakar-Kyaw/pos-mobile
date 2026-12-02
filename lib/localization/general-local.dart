@@ -46,7 +46,7 @@ mixin GeneralScreenLocale {
     fromDate: 'From Date',
     toDate: 'To Date',
 
-    selectDateRange: 'Select Date Range',
+    selectDateRange: 'Date',
     selectDate: 'Select Date',
     selectStatus: 'Select Status',
     selectPayment: 'Select Payment',
@@ -77,7 +77,7 @@ mixin GeneralScreenLocale {
     fromDate: 'စတင်ရက်',
     toDate: 'ပြီးဆုံးရက်',
 
-    selectDateRange: 'ရက်အပိုင်းအခြား ရွေးချယ်ပါ',
+    selectDateRange: 'ရက်',
     selectDate: 'ရက် ရွေးချယ်ပါ',
     selectStatus: 'အခြေအနေ ရွေးချယ်ပါ',
     selectPayment: 'ငွေပေးချေမှု ရွေးချယ်ပါ',

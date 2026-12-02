@@ -17,17 +17,24 @@ class GradientSubmitButton extends StatelessWidget {
     required this.text,
     required this.width,
     BoxDecoration? decoration,
-    this.circularNo = 2,
+    this.circularNo = 10,
     this.isSubmitting = false,
   }) : decoration =
            decoration ??
            BoxDecoration(
              gradient: const LinearGradient(
-               colors: [kPrimary, kSecondary],
+               colors: [kHomeGreen, kHomeInk],
                begin: Alignment.centerLeft,
                end: Alignment.centerRight,
              ),
              borderRadius: BorderRadius.circular(circularNo),
+             boxShadow: [
+               BoxShadow(
+                 color: kHomeGreen.withOpacity(.22),
+                 blurRadius: 10,
+                 offset: const Offset(0, 4),
+               ),
+             ],
            );
 
   @override
@@ -40,8 +47,8 @@ class GradientSubmitButton extends StatelessWidget {
           backgroundColor: Colors.transparent,
           onPressed: isSubmitting ? null : onPressed,
           child: isSubmitting
-              ? const LoadingWidget(color: kBgLight)
-              : Text(text, style: const TextStyle(color: kBgLight)),
+              ? const LoadingWidget(color: Colors.white)
+              : Text(text, style: const TextStyle(color: Colors.white)),
         ),
       ),
     );

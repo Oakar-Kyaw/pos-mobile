@@ -109,12 +109,12 @@ class _NotificationListState extends ConsumerState<NotificationList>
                     );
                   },
                   firstPageProgressIndicatorBuilder: (_) => const Center(
-                    child: CircularProgressIndicator(color: kPrimary),
+                    child: CircularProgressIndicator(color: kHomeGreen),
                   ),
                   newPageProgressIndicatorBuilder: (_) => const Padding(
                     padding: EdgeInsets.all(16),
                     child: Center(
-                      child: CircularProgressIndicator(color: kPrimary),
+                      child: CircularProgressIndicator(color: kHomeGreen),
                     ),
                   ),
                   noItemsFoundIndicatorBuilder: (_) => Center(
@@ -168,6 +168,13 @@ class _NotificationListState extends ConsumerState<NotificationList>
                           ),
                           const SizedBox(height: 8),
                           ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: kHomeGreen,
+                              foregroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
                             onPressed: () => _pagingController.refresh(),
                             child: Text(
                               NotificationScreenLocale.retry.getString(context),

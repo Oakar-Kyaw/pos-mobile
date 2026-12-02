@@ -16,6 +16,7 @@ class CategoriesSelect extends ConsumerStatefulWidget {
     required this.onChanged,
     this.allCategories = true,
     this.initialValue,
+    this.borderless = false,
   });
   final ValueChanged<String?> onChanged;
 
@@ -23,6 +24,7 @@ class CategoriesSelect extends ConsumerStatefulWidget {
   bool allCategories;
   //initial value
   final String? initialValue;
+  final bool borderless;
 
   @override
   ConsumerState<CategoriesSelect> createState() => _CategoriesSelectState();
@@ -97,6 +99,7 @@ class _CategoriesSelectState extends ConsumerState<CategoriesSelect> {
             CategoryScreenLocale.selectCategory.getString(context),
           ),
           onChanged: _onChanged,
+          decoration: widget.borderless ? ShadDecoration.none : null,
           selectedOptionBuilder: (context, value) {
             final option = shadOptions.firstWhere(
               (o) => o.value == value,

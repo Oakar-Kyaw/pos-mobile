@@ -23,7 +23,16 @@ class VoucherList extends ConsumerStatefulWidget {
   final int? userId;
   final DateTime? startDate;
   final DateTime? endDate;
-  const VoucherList({super.key, this.userId, this.startDate, this.endDate});
+  final String searchQuery;
+  final ValueChanged<List<VoucherDetailModel>>? onItemsLoaded;
+  const VoucherList({
+    super.key,
+    this.userId,
+    this.startDate,
+    this.endDate,
+    this.searchQuery = '',
+    this.onItemsLoaded,
+  });
 
   @override
   ConsumerState<VoucherList> createState() => _VoucherListState();
@@ -39,20 +48,36 @@ class _VoucherListState extends ConsumerState<VoucherList> {
     _pagingController = PagingController<int, VoucherDetailModel>(
       getNextPageKey: (state) =>
           state.lastPageIsEmpty ? null : state.nextIntPageKey,
-      fetchPage: (pageKey) => ref
-          .read(voucherProvider.notifier)
-          .getVouchers(
-            page: pageKey,
-            limit: limit,
-            userId: widget.userId,
-            startDate: widget.startDate,
-            endDate: widget.endDate,
-          ),
+      fetchPage: (pageKey) async {
+        final items = await ref
+            .read(voucherProvider.notifier)
+            .getVouchers(
+              page: pageKey,
+              limit: limit,
+              userId: widget.userId,
+              startDate: widget.startDate,
+              endDate: widget.endDate,
+              search: widget.searchQuery,
+            );
+        widget.onItemsLoaded?.call(items);
+        return items;
+      },
     );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(paymentDataProvider);
     });
+  }
+
+  @override
+  void didUpdateWidget(covariant VoucherList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.userId != widget.userId ||
+        oldWidget.startDate != widget.startDate ||
+        oldWidget.endDate != widget.endDate ||
+        oldWidget.searchQuery != widget.searchQuery) {
+      _pagingController.refresh();
+    }
   }
 
   @override
@@ -113,20 +138,18 @@ class _VoucherListState extends ConsumerState<VoucherList> {
     VoucherDetailModel voucher,
   ) {
     return (isAdmin(role))
-        ? VoucherComponent(
+        ? VoucherInvoiceRow(
             index: index,
             textColor: textColor,
             subColor: subColor,
             voucher: voucher,
-            pagingController: _pagingController,
             onDelete: () => _delete(voucher, isDark),
           )
-        : VoucherComponent(
+        : VoucherInvoiceRow(
             index: index,
             textColor: textColor,
             subColor: subColor,
             voucher: voucher,
-            pagingController: _pagingController,
           );
   }
 
@@ -153,10 +176,10 @@ class _VoucherListState extends ConsumerState<VoucherList> {
         : 1;
 
     final mainAxisExtent = Responsive.isDesktop(context)
-        ? 250.0
+        ? 125.0
         : Responsive.isTablet(context)
-        ? 200.0
-        : 160.0;
+        ? 108.0
+        : 100.0;
 
     return PagingListener(
       controller: _pagingController,
@@ -168,7 +191,7 @@ class _VoucherListState extends ConsumerState<VoucherList> {
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
             crossAxisSpacing: 10,
-            mainAxisSpacing: 2,
+            mainAxisSpacing: 0,
             mainAxisExtent: mainAxisExtent,
           ),
           builderDelegate: PagedChildBuilderDelegate<VoucherDetailModel>(

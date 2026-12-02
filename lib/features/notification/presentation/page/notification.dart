@@ -40,7 +40,7 @@ class _NotificationPageState extends ConsumerState<NotificationPage> {
           final tabController = DefaultTabController.of(context);
 
           return Scaffold(
-            backgroundColor: isDark ? kBgDark : kBgLight,
+            backgroundColor: isDark ? kBgDark : kHomeCream,
             appBar: CustomAppBar(
               leading: IconButton(
                 onPressed: () => context.pop(),
@@ -62,7 +62,7 @@ class _NotificationPageState extends ConsumerState<NotificationPage> {
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(46),
                 child: TabBar(
-                  indicatorColor: kPrimary,
+                  indicatorColor: kHomeGreen,
                   labelColor: textColor,
                   unselectedLabelColor: subColor,
                   tabs: [

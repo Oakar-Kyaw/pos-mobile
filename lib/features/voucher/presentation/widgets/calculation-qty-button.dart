@@ -18,10 +18,10 @@ class QtyButton extends StatelessWidget {
         width: 28,
         height: 28,
         decoration: BoxDecoration(
-          color: kPrimary.withOpacity(0.1),
+          color: kHomeSoftGreen,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(icon, size: 16, color: kPrimary),
+        child: Icon(icon, size: 16, color: kHomeGreen),
       ),
     );
   }

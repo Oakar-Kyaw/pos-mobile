@@ -82,7 +82,7 @@ class _CreateVoucherPageState extends ConsumerState<CreateVoucherPage> {
     final notifier = ref.read(voucherDetailProvider.notifier);
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
 
-    final bgColor = isDark ? kBgDark : kBgLight;
+    final bgColor = isDark ? kBgDark : kHomeCream;
     final surfaceColor = isDark ? kSurfaceDark : kSurfaceLight;
     final textColor = isDark ? kTextDark : kTextLight;
     final subColor = isDark ? kTextSubDark : kTextSubLight;
@@ -310,11 +310,18 @@ class _CreateVoucherPageState extends ConsumerState<CreateVoucherPage> {
                                 child: DecoratedBox(
                                   decoration: BoxDecoration(
                                     gradient: const LinearGradient(
-                                      colors: [kPrimary, kSecondary],
+                                      colors: [kHomeGreen, kHomeInk],
                                       begin: Alignment.centerLeft,
                                       end: Alignment.centerRight,
                                     ),
-                                    borderRadius: BorderRadius.circular(8),
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: kHomeGreen.withOpacity(.22),
+                                        blurRadius: 10,
+                                        offset: const Offset(0, 4),
+                                      ),
+                                    ],
                                   ),
                                   child: ShadButton(
                                     backgroundColor: Colors.transparent,
@@ -339,16 +346,26 @@ class _CreateVoucherPageState extends ConsumerState<CreateVoucherPage> {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
-                              colors: [kPrimary, kSecondary],
+                              colors: [kHomeGreen, kHomeInk],
                               begin: Alignment.centerLeft,
                               end: Alignment.centerRight,
                             ),
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: [
+                              BoxShadow(
+                                color: kHomeGreen.withOpacity(.22),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
                           child: ShadButton(
                             backgroundColor: Colors.transparent,
-                            onPressed: () => showDialog(
+                            onPressed: () => showModalBottomSheet(
                               context: context,
+                              isScrollControlled: true,
+                              useSafeArea: true,
+                              backgroundColor: Colors.transparent,
                               builder: (context) =>
                                   VoucherCalculationDialog(photos: _photos),
                             ),

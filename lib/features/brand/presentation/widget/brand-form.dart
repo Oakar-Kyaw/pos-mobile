@@ -7,7 +7,6 @@ import 'package:pos/features/brand/presentation/provider/brand-provider.dart';
 import 'package:pos/localization/brand-local.dart';
 import 'package:pos/localization/error-local.dart';
 import 'package:pos/utils/app-theme.dart';
-import 'package:pos/utils/button.dart';
 import 'package:pos/utils/font-size.dart';
 import 'package:pos/utils/shad-toaster.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -15,7 +14,13 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 class BrandForm extends ConsumerStatefulWidget {
   final Brand? brand;
   final Function onClear;
-  const BrandForm({super.key, required this.onClear, this.brand});
+  final VoidCallback onCancel;
+  const BrandForm({
+    super.key,
+    required this.onClear,
+    required this.onCancel,
+    this.brand,
+  });
 
   @override
   ConsumerState<BrandForm> createState() => _BrandFormState();
@@ -104,9 +109,11 @@ class _BrandFormState extends ConsumerState<BrandForm> {
       );
     }
 
-    setState(() {
-      isLoading = false;
-    });
+    if (mounted) {
+      setState(() {
+        isLoading = false;
+      });
+    }
   }
 
   @override
@@ -138,27 +145,69 @@ class _BrandFormState extends ConsumerState<BrandForm> {
             ),
             placeholder: Text(
               BrandScreenLocale.brandDescriptionPlaceholder.getString(context),
-              style: TextStyle(fontSize: FontSizeConfig.body(context)),
+              style: TextStyle(
+                fontSize: FontSizeConfig.body(context),
+                color: const Color(0xFFB0BBA9),
+              ),
             ),
           ),
 
-          const SizedBox(height: 20),
-
-          /// Button with Circular Loader
-          /// ── Submit Button ─────────────────
-          GradientSubmitButton(
-            isSubmitting: isLoading,
-            onPressed: () {
-              if (!isLoading) submit();
-              setState(() {
-                isLoading = true;
-              });
-              return;
-            },
-            text: isEdit
-                ? BrandScreenLocale.brandEditButton.getString(context)
-                : BrandScreenLocale.brandButton.getString(context),
-            width: double.infinity,
+          const SizedBox(height: 24),
+          Divider(color: Colors.black.withOpacity(.08), height: 1),
+          const SizedBox(height: 22),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: isLoading ? null : widget.onCancel,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF82917D),
+                    side: const BorderSide(color: Color(0xFFE0E7D8)),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                  ),
+                  child: Text(BrandScreenLocale.brandCancel.getString(context)),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: isLoading ? null : submit,
+                  icon: isLoading
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.check, size: 17),
+                  label: Text(
+                    isEdit
+                        ? BrandScreenLocale.brandEditButton.getString(context)
+                        : BrandScreenLocale.brandSave.getString(context),
+                  ),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: kHomeGreen,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Center(
+            child: Text(
+              BrandScreenLocale.brandSessionNote.getString(context),
+              style: const TextStyle(color: Color(0xFFB7C1B0), fontSize: 9),
+            ),
           ),
         ],
       ),

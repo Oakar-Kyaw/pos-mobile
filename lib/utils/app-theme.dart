@@ -53,21 +53,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-// ── Brand Colors (Pure Grey & White/Silver) ───
-const kPrimary = Color(0xFF3F3F46); // Dark Grey
-const kSecondary = Color(0xFF71717A); // Medium Grey
+// ── Shared POS palette ────────────────────────
+const kHomeGreen = Color(0xFF31584A);
+const kHomeInk = Color(0xFF304D43);
+const kHomeCream = Color(0xFFF7F8F3);
+const kHomeSoftGreen = Color(0xFFE8EFDE);
+
+const kPrimary = kHomeGreen;
+const kSecondary = kHomeInk;
 
 const kGreen = Color(0xFF16A34A);
 const kGreenSecondary = Color(0xFF22C55E);
 
-const kBlue = Color(0xFF3B82F6);
-const kBlueSecondary = Color(0xFF06B6D4);
+const kBlue = Color(0xFF28644E);
+const kBlueSecondary = Color(0xFF294038);
 
 const kAmber = Color(0xFFF59E0B);
 const kRed = Color(0xFFEF4444); // debt / unpaid အတွက်ပဲ သုံးမယ်
 
 // ── Backgrounds ───────────────────────────────
-const kBgLight = Color(0xFFF4F4F5); // Light Grey Background
+const kBgLight = Color(0xFFF7F8F3); // Warm cream background
 const kBgDark = Color(0xFF18181B); // Dark Grey Background
 
 // ── Surfaces ──────────────────────────────────
@@ -79,14 +84,14 @@ const kSilver = Color(0xFFE4E4E7); // Silver border / divider
 
 // ── Gradients ─────────────────────────────────
 const kPrimaryGradient = LinearGradient(
-  colors: [Color(0xFF52525B), Color(0xFF27272A)],
+  colors: [kHomeGreen, kHomeInk],
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
 );
 
 // AppBar အတွက် (မီးခိုးရင့်ကနေ မီးခိုးလတ်)
 const kHeaderGradient = LinearGradient(
-  colors: [Color(0xFF27272A), Color(0xFF3F3F46)],
+  colors: [kHomeInk, kHomeGreen],
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
 );

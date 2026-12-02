@@ -47,11 +47,18 @@ class _UserSelectState extends ConsumerState<UserSelect> {
         /// default selection
         selectedValue ??= shadOptions.first.value;
 
-        return SizedBox(
-          width: 200,
-          child: ShadSelect<String>(
+        return LayoutBuilder(
+          builder: (context, constraints) => ShadSelect<String>(
+            minWidth: 0,
+            maxWidth: constraints.maxWidth,
+            decoration: ShadDecoration.none,
             options: shadOptions,
-            placeholder: Text(GeneralScreenLocale.all.getString(context)),
+            placeholder: Text(
+              GeneralScreenLocale.all.getString(context),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12),
+            ),
             onChanged: (value) {
               print("user select is: ${value}");
               setState(() {
@@ -73,19 +80,33 @@ class _UserSelectState extends ConsumerState<UserSelect> {
                 (o) => o.value == value,
                 orElse: () => ShadOption<String>(
                   value: '',
-                  child: Text(GeneralScreenLocale.all.getString(context)),
+                  child: Text(
+                    GeneralScreenLocale.all.getString(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               );
 
-              return option.child;
+              return DefaultTextStyle.merge(
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                child: option.child,
+              );
             },
           ),
         );
       },
-      loading: () =>
-          const SizedBox(width: 200, child: Center(child: LoadingWidget())),
+      loading: () => const SizedBox(
+        width: double.infinity,
+        child: Center(child: LoadingWidget()),
+      ),
       error: (err, stack) {
-        return SizedBox(width: 200, child: Text('Error: $err'));
+        return Text(
+          'Error: $err',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        );
       },
     );
   }

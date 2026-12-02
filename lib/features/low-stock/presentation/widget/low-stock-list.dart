@@ -146,7 +146,7 @@ class _LowStockCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: isDark
-                ? kPrimary.withOpacity(0.1)
+                ? kHomeGreen.withOpacity(0.1)
                 : Colors.black.withOpacity(0.06),
             blurRadius: 12,
             offset: const Offset(0, 4),
